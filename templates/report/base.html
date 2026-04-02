@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ payload.client_metadata.report_title }}</title>
+  <link rel="stylesheet" href="{{ css_path.as_posix() }}">
+</head>
+<body>
+
+  {% set meta = payload.client_metadata %}
+  {% set sections = payload.report_sections %}
+  {% set charts = payload.charts %}
+  {% set conclusion = payload.conclusion_page %}
+  {% set opd = sections.one_page_diagnosis.table[0] if sections.one_page_diagnosis.table else {} %}
+
+  <div class="page cover">
+    <div class="cover-top">
+      <div class="brand">{{ meta.brand_company_name }}</div>
+      <h1>{{ meta.report_title }}</h1>
+      <p class="subtitle">{{ meta.report_subtitle }}</p>
+
+      <div class="meta-box no-break">
+        <p><strong>Client:</strong> {{ meta.client_name }}</p>
+        <p><strong>Industry:</strong> {{ meta.industry }}</p>
+        <p><strong>Scope:</strong> {{ meta.branch_scope }}</p>
+        <p><strong>Analysis period:</strong> {{ meta.analysis_period }}</p>
+        <p><strong>Prepared for:</strong> {{ meta.prepared_for }}</p>
+        <p><strong>Prepared by:</strong> {{ meta.prepared_by }}</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="small">{{ meta.brand_tagline }}</p>
+      <p class="small">{{ meta.brand_contact_phone }}</p>
+    </div>
+  </div>
+
+  <div class="page">
+    <h2>One-page diagnosis</h2>
+    <p class="callout">{{ sections.one_page_diagnosis.narrative }}</p>
+
+    <div class="section-grid">
+      <div class="card">
+        <h3>Overall status</h3>
+        <p><span class="score-pill">{{ opd.overall_label }}</span></p>
+        <p><strong>Overall score:</strong> {{ opd.overall_score }}</p>
+        <p><strong>Strongest dimension:</strong> {{ opd.strongest_dimension }}</p>
+        <p><strong>Weakest dimension:</strong> {{ opd.weakest_dimension }}</p>
+      </div>
+
+      <div class="card">
+        <h3>Priority action</h3>
+        <p><strong>Top issue:</strong> {{ opd.top_priority_issue }}</p>
+        <p><strong>Immediate action:</strong> {{ opd.top_priority_action }}</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-label">Total Revenue</div>
+        <div class="kpi-value">{{ opd.total_revenue }}</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Gross Profit</div>
+        <div class="kpi-value">{{ opd.total_gross_profit }}</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Gross Margin %</div>
+        <div class="kpi-value">{{ opd.gross_margin_pct }}</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Stock Value at Cost</div>
+        <div class="kpi-value">{{ opd.total_stock_value_cost }}</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Average Basket Value</div>
+        <div class="kpi-value">{{ opd.avg_basket_value }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page">
+    <h2>Executive summary</h2>
+    <p>{{ sections.narratives.executive_narrative }}</p>
+    <p>{{ sections.narratives.kpi_narrative }}</p>
+    <p>{{ sections.narratives.issue_narrative }}</p>
+
+    <h3>Dimension scores</h3>
+    <div class="table-block">
+      <table class="compact-table">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Weight</th>
+            <th>Score</th>
+            <th>Label</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in sections.dimension_scores %}
+          <tr>
+            <td>{{ row.dimension }}</td>
+            <td>{{ row.weight }}</td>
+            <td>{{ row.score }}</td>
+            <td>{{ row.label }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if charts.dimension_score_chart %}
+    <div class="chart no-break">
+      <img src="{{ charts.dimension_score_chart }}" alt="Dimension score chart">
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="page">
+    <h2>Commercial performance</h2>
+
+    {% if charts.sales_trend_chart %}
+    <div class="chart no-break">
+      <img src="{{ charts.sales_trend_chart }}" alt="Sales trend chart">
+    </div>
+    {% endif %}
+
+    {% if charts.category_revenue_chart %}
+    <div class="chart no-break">
+      <img src="{{ charts.category_revenue_chart }}" alt="Category revenue chart">
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="page">
+    <h2>Issue highlights</h2>
+    <p>{{ sections.issue_highlights.narrative }}</p>
+
+    {% for table_name, rows in sections.issue_highlights.tables.items() %}
+      {% if rows %}
+        <div class="table-block">
+          <h3 class="issue-table-title">{{ table_name.replace("_", " ").title() }}</h3>
+          <table class="compact-table">
+            <thead>
+              <tr>
+                {% for key in rows[0].keys() %}
+                <th>{{ key }}</th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in rows %}
+              <tr>
+                {% for value in row.values() %}
+                <td>{{ value }}</td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="page">
+    <h2>Prioritized recommendations</h2>
+
+    {% for row in sections.recommendations %}
+      <div class="recommendation-block severity-{{ row.severity }}">
+        <div class="recommendation-header">
+          <div class="recommendation-title">
+            #{{ row.priority_rank }} — {{ row.headline }}
+          </div>
+          <div class="recommendation-meta">
+            {{ row.issue_type }} | {{ row.severity }}
+          </div>
+        </div>
+
+        <div class="recommendation-body">
+          <p><strong>Recommended action:</strong> {{ row.recommendation }}</p>
+          <p><strong>Impact context:</strong> {{ row.estimated_impact_context }}</p>
+        </div>
+      </div>
+    {% endfor %}
+
+    <p class="page-note">
+      Recommendations are prioritized using the current rule-based scoring logic and available business data.
+    </p>
+  </div>
+
+  <div class="page">
+    <h2>Data quality note</h2>
+    <p>{{ sections.data_quality_note.narrative }}</p>
+
+    {% if sections.data_quality_note.table %}
+    <div class="table-block">
+      <table class="compact-table">
+        <thead>
+          <tr>
+            {% for key in sections.data_quality_note.table[0].keys() %}
+            <th>{{ key }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in sections.data_quality_note.table %}
+          <tr>
+            {% for value in row.values() %}
+            <td>{{ value }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="page">
+    <h2>Conclusion</h2>
+    <p class="callout">{{ conclusion.closing_message }}</p>
+
+    <h3>Next steps</h3>
+    <ul>
+      {% for step in conclusion.next_steps %}
+      <li>{{ step }}</li>
+      {% endfor %}
+    </ul>
+
+    <p class="footer-note">
+      Prepared by {{ conclusion.brand_company_name }}{% if conclusion.contact_phone %} | {{ conclusion.contact_phone }}{% endif %}
+    </p>
+  </div>
+
+</body>
+</html>

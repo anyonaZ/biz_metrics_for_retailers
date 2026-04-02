@@ -1,0 +1,2 @@
+dataset_name,is_valid,missing_required_columns,column_count
+sales,False,transaction_date,17

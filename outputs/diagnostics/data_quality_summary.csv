@@ -1,0 +1,2 @@
+dataset_name,row_count,missing_sku_count,missing_sku_rate,missing_product_name_count,missing_product_name_rate,missing_category_count,missing_category_rate,missing_date_count,missing_date_rate,missing_closing_qty_count,missing_closing_qty_rate,negative_stock_count,negative_stock_rate,non_positive_sales_count,non_positive_sales_rate,non_positive_quantity_count,non_positive_quantity_rate,missing_standard_price_count,missing_standard_price_rate,missing_standard_cost_count,missing_standard_cost_rate
+sales,1000,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0
