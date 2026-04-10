@@ -14,6 +14,8 @@ REFERENCE_DATA_DIR = DATA_DIR / "reference"
 EXPORT_DATA_DIR = DATA_DIR / "exports"
 
 OUTPUT_DIR = BASE_DIR / "outputs"
+# Backward-compatible alias for notebooks/modules that still use the plural name.
+OUTPUTS_DIR = OUTPUT_DIR
 DIAGNOSTICS_DIR = OUTPUT_DIR / "diagnostics"
 TABLES_DIR = OUTPUT_DIR / "tables"
 CHARTS_DIR = OUTPUT_DIR / "charts"

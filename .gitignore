@@ -1,26 +1,134 @@
-# Python cache
+
+---
+
+# `.gitignore`
+
+```gitignore
+# -----------------------------
+# Python
+# -----------------------------
 __pycache__/
 *.py[cod]
+*$py.class
 
 # Virtual environments
 .venv/
 venv/
 env/
+ENV/
 
-# Environment files
-.env
+# Python packaging
+build/
+dist/
+.eggs/
+*.egg-info/
+*.egg
 
 # Jupyter
 .ipynb_checkpoints/
 
+# -----------------------------
+# IDE / Editor
+# -----------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# -----------------------------
+# OS files
+# -----------------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------------
+# Environment / secrets
+# -----------------------------
+.env
+.env.*
+*.env
+
+# -----------------------------
+# Logs
+# -----------------------------
+*.log
+
+# -----------------------------
+# Data files
+# Keep raw and generated business data out of git
+# -----------------------------
+data/raw/*
+data/cleaned/*
+data/exports/*
+outputs/diagnostics/*
+outputs/tables/*
+outputs/charts/*
+outputs/reports/*
+outputs/scorecards/*
+
+# Keep folder structure
+!data/raw/.gitkeep
+!data/cleaned/.gitkeep
+!data/exports/.gitkeep
+!outputs/diagnostics/.gitkeep
+!outputs/tables/.gitkeep
+!outputs/charts/.gitkeep
+!outputs/reports/.gitkeep
+!outputs/scorecards/.gitkeep
+
+# -----------------------------
+# Optional reference data
+# Comment this out if you want reference files tracked
+# -----------------------------
+# data/reference/*
+
+# Keep folder structure
+!data/reference/.gitkeep
+
+# -----------------------------
+# HTML / PDF generated reports
+# -----------------------------
+*.pdf
+*.html
+
+# If you want to keep template HTML but ignore generated HTML only,
+# remove the line above and ignore specific outputs instead:
+# outputs/reports/*.html
+# outputs/reports/*.pdf
+
+# -----------------------------
+# Parquet / CSV / Excel artifacts
+# -----------------------------
+*.parquet
+*.feather
+*.csv
+*.xlsx
+*.xls
+
+# If you want to version-control selected CSVs, remove the global rules above
+# and ignore only generated folders instead.
+
+# -----------------------------
+# Matplotlib cache
+# -----------------------------
+.matplotlib/
+
+# -----------------------------
 # Test / coverage
+# -----------------------------
 .pytest_cache/
 .coverage
 htmlcov/
 
-# Editor settings
-.vscode/
-.idea/
+# -----------------------------
+# mypy / type tools
+# -----------------------------
+.mypy_cache/
+.ruff_cache/
 
-# Logs
-*.log
+# -----------------------------
+# WeasyPrint or temp artifacts
+# -----------------------------
+tmp/
+temp/

@@ -9,7 +9,7 @@ sales,unit_price,float64,1000,0,0.0,943
 sales,quantity,int64,1000,0,0.0,10
 sales,tax_amount,float64,1000,0,0.0,990
 sales,net_sales,float64,1000,0,0.0,990
-sales,date,str,1000,0,0.0,89
+sales,transaction_date,str,1000,0,0.0,89
 sales,transaction_time,str,1000,0,0.0,506
 sales,payment_method,str,1000,0,0.0,3
 sales,cost_of_goods_sold,float64,1000,0,0.0,990
